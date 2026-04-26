@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: The Steam Car | Doble Brothers | Nguyễn Văn Thắng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --accent: #2c6e5c;
+            --accent-light: #e0f0ea;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #eef2f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+        }
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+        .reading-section {
+            width: 50%;
+            background: #fff;
+            overflow-y: auto;
+            padding: 1.6rem 1.8rem;
+            border-right: 1px solid var(--border-light);
+            box-shadow: 2px 0 12px rgba(0,0,0,0.02);
+        }
+        .quiz-section {
+            width: 50%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 1.6rem 1.5rem;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9ecef;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+        h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f3b4c, #2c5a6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.2rem;
+            letter-spacing: -0.2px;
+        }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: #1e5f7a;
+            text-decoration: none;
+            transition: 0.2s;
+            margin-bottom: 1rem;
+        }
+        .brand-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.3rem 0 0.8rem;
+        }
+        .badge-passage {
+            background: #eef2fa;
+            padding: 5px 12px;
+            border-radius: 60px;
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: #2c5a6e;
+        }
+        p {
+            font-family: 'Merriweather', serif;
+            font-size: 0.75rem;
+            line-height: 1.65;
+            margin-bottom: 0.9rem;
+            text-align: justify;
+        }
+        .para-with-drop {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+        .para-label {
+            font-weight: 800;
+            font-size: 0.9rem;
+            background: #eef2f9;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            flex-shrink: 0;
+            color: #8b5a2b;
+        }
+        .para-content {
+            flex: 1;
+        }
+        .drop-slot-passage {
+            background: #f8f9fc;
+            border: 2px dashed #b9c4cf;
+            border-radius: 20px;
+            min-width: 200px;
+            max-width: 100%;
+            text-align: left;
+            padding: 5px 12px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: #2c5a6e;
+            display: inline-block;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        .drop-slot-passage.drag-over { background: #e0f0e8; border-color: #2c9c6e; }
+        .drop-slot-passage.filled { background: #e6f4ea; border: 2px solid #2c9c6e; color: #1f5e3a; cursor: grab; }
+        
+        .quiz-card {
+            background: var(--quiz-bg);
+            border-radius: 22px;
+            margin-bottom: 24px;
+            padding: 1.1rem 1.3rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #eef2f8;
+        }
+        .section-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            color: #1f3e48;
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+        }
+        .headings-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: #fefaf0;
+            padding: 12px;
+            border-radius: 28px;
+            border: 1px solid #ffe1b3;
+            min-height: 70px;
+        }
+        .heading-drag {
+            background: white;
+            border: 2px solid #b8860b;
+            border-radius: 40px;
+            padding: 5px 16px;
+            font-weight: 600;
+            font-size: 0.7rem;
+            cursor: grab;
+            user-select: none;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            white-space: nowrap;
+            display: inline-block;
+        }
+        .heading-drag:active { cursor: grabbing; }
+        
+        /* MCQ styles (radio buttons) - consistent with reference */
+        .mc-option {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .mc-option label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            background: #f8fafc;
+            padding: 6px 12px;
+            border-radius: 40px;
+            transition: 0.1s;
+            font-size: 0.73rem;
+            border: 1px solid #e9edf2;
+        }
+        .mc-option input {
+            margin: 0;
+            accent-color: var(--accent);
+        }
+        .question-block {
+            margin-bottom: 18px;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 12px;
+        }
+        .question-text {
+            font-weight: 600;
+            font-size: 0.75rem;
+            margin-bottom: 6px;
+        }
+        .instruction-text {
+            background: #f0f4fa;
+            padding: 10px;
+            border-radius: 18px;
+            margin-bottom: 14px;
+            font-size: 0.7rem;
+            line-height: 1.4;
+        }
+        .summary-input {
+            display: inline-block;
+            width: 110px;
+            margin: 0 5px;
+            vertical-align: middle;
+        }
+        .summary-input input {
+            width: 100%;
+            padding: 5px 8px;
+            font-size: 0.7rem;
+            border-radius: 40px;
+            border: 1.5px solid #d0dae5;
+            text-align: center;
+            background: white;
+            font-weight: 500;
+        }
+        .btn-submit {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 44px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 12px;
+            box-shadow: 0 2px 6px rgba(44,156,110,0.2);
+        }
+        .btn-submit:hover {
+            background: #1e5a48;
+            transform: scale(0.98);
+        }
+        .score-area {
+            background: linear-gradient(105deg, #1f3e48, #17323b);
+            border-radius: 40px;
+            padding: 10px 18px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .reset-quiz {
+            background: rgba(255,255,245,0.2);
+            border: none;
+            color: white;
+            border-radius: 40px;
+            padding: 5px 14px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: rgba(255,255,245,0.35);
+        }
+        .explanation-box {
+            background: #eef2f9;
+            border-radius: 16px;
+            padding: 10px 14px;
+            font-size: 0.7rem;
+            margin-top: 10px;
+            border-left: 4px solid var(--accent);
+            display: none;
+            line-height: 1.45;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 12px;
+            padding: 5px 10px;
+            margin-top: 8px;
+            font-size: 0.65rem;
+        }
+        @media (max-width: 950px) {
+            body { overflow: auto; height: auto; }
+            .dashboard { flex-direction: column; }
+            .reading-section, .quiz-section { width: 100%; height: auto; border-right: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-section">
+        <div>
+            <h1><i class="fas fa-car"></i> The steam car</h1>
+            <div style="font-size:0.7rem; font-style:italic; color:#5b7a9a;">The successes and failures of the Doble brothers and their steam cars</div>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> Nguyễn Văn Thắng - Academic Reading</a>
+                <span class="badge-passage"><i class="fas fa-paragraph"></i> 7 paragraphs (A-G)</span>
+            </div>
+        </div>
+
+        <!-- Paragraph A -->
+        <div class="para-with-drop"><div class="para-label">A</div><div class="para-content"><span class="drop-slot-passage" data-para="A" id="drop-A"></span><p><strong>A.</strong> When primitive automobiles first began to appear in the 1800s, their engines were based on steam power. Steam had already enjoyed a long and successful career in the railways, so it was only natural that the technology evolved into a miniaturized version which was separate from the trains. But these early cars inherited steam's weaknesses along with its strengths. The boilers had to be lit by hand, and they required about twenty minutes to build up pressure before they could be driven. Furthermore, their water reservoirs only lasted for about thirty miles before needing replenishment. Despite such shortcomings, these newly designed self-propelled carriages offered quick transportation, and by the early 1900s it was not uncommon to see such machines shuttling wealthy citizens around town.</p></div></div>
+        
+        <div class="para-with-drop"><div class="para-label">B</div><div class="para-content"><span class="drop-slot-passage" data-para="B" id="drop-B"></span><p><strong>B.</strong> But the glory days of steam cars were few. A new technology called the Internal Combustion Engine soon appeared, which offered the ability to drive down the road just moments after starting up. At first, these noisy gasoline cars were unpopular because they were more complicated to operate and they had difficult hand-crank starters, which were known to break arms when the engines backfired. But in 1912 General Motors introduced the electric starter, and over the following few years steam power was gradually phased out.</p></div></div>
+        
+        <div class="para-with-drop"><div class="para-label">C</div><div class="para-content"><span class="drop-slot-passage" data-para="C" id="drop-C"></span><p><strong>C.</strong> Even as the market was declining, four brothers made one last effort to rekindle the technology. Between 1906 and 1909, while still attending high school, Abner Doble and his three brothers built their first steam car in their parents' basement. It comprised parts taken from a wrecked early steam car but reconfigured to drive an engine of their own design. Though it did not run well, the Doble brothers went on to build a second and third prototype in the following years. Though the Doble boys' third prototype, nicknamed the Model B, still lacked the convenience of an internal combustion engine, it drew the attention of automobile trade magazines due to its numerous improvements over previous steam cars. The Model B proved to be superior to gasoline automobiles in many ways. Its high-pressure steam drove the engine pistons in virtual silence, in contrast to clattering gas engines which emitted the aroma of burned hydrocarbons. Perhaps most impressively, the Model B was amazingly swift. It could accelerate from zero to sixty miles per hour in just fifteen seconds, a feat described as 'remarkable acceleration' by <em>Automobile</em> magazine in 1914.</p></div></div>
+        
+        <div class="para-with-drop"><div class="para-label">D</div><div class="para-content"><span class="drop-slot-passage" data-para="D" id="drop-D"></span><p><strong>D.</strong> The following year Abner Doble drove the Model B from Massachusetts to Detroit in order to seek investment in his automobile design, which he used to open the General Engineering Company. He and his brothers immediately began working on the Model C, which was intended to expand upon the innovations of the Model B. The brothers added features such as a key-based ignition in the cabin, eliminating the need for the operator to manually ignite the boiler. With these enhancements, the Dobles' new car company promised a steam vehicle which would provide all of the convenience of a gasoline car, but with much greater speed, much simpler driving controls, and a virtually silent powerplant. By the following April, the General Engineering Company had received 5,390 deposits for Doble Detroits, which were scheduled for delivery in early 1918.</p></div></div>
+        
+        <div class="para-with-drop"><div class="para-label">E</div><div class="para-content"><span class="drop-slot-passage" data-para="E" id="drop-E"></span><p><strong>E.</strong> Later that year Abner Doble delivered unhappy news to those eagerly awaiting the delivery of their modern new cars. Those buyers who received the handful of completed cars complained that the vehicles were sluggish and erratic, sometimes going in reverse when they should go forward. The new engine design, though innovative, was still plagued with serious glitches.</p></div></div>
+        
+        <div class="para-with-drop"><div class="para-label">F</div><div class="para-content"><span class="drop-slot-passage" data-para="F" id="drop-F"></span><p><strong>F.</strong> The brothers made one final attempt to produce a viable steam automobile. In early 1924, the Doble brothers shipped a Model E to New York City to be road-tested by the Automobile Club of America. After sitting overnight in freezing temperatures, the car was pushed out into the road and left to sit for over an hour in the frosty morning air. At the turn of the key, the boiler lit and reached its operating pressure inside of forty seconds. As they drove the test vehicle further, they found that its evenly distributed weight lent it surprisingly good handling, even though it was so heavy. As the new Doble steamer was further developed and tested, its maximum speed was pushed to over a hundred miles per hour, and it achieved about fifteen miles per gallon of kerosene with negligible emissions.</p></div></div>
+        
+        <div class="para-with-drop"><div class="para-label">G</div><div class="para-content"><span class="drop-slot-passage" data-para="G" id="drop-G"></span><p><strong>G.</strong> Sadly, the Dobles' brilliant steam car never was a financial success. Priced at around $18,000 in 1924, it was popular only among the very wealthy. Plus, it is said that no two Model Es were quite the same, because Abner Doble tinkered endlessly with the design. By the time the company folded in 1931, fewer than fifty of the amazing Model E steam cars had been produced. For his whole career, until his death in 1961, Abner Doble remained adamant that steam-powered automobiles were at least equal to gasoline cars, if not superior. Given the evidence, he may have been right. Many of the Model E Dobles which have survived are still in good working condition, some having been driven over half a million miles with only normal maintenance. Astonishingly, an unmodified Doble Model E runs clean enough to pass the emissions laws in California today, and they are pretty strict. It is true that the technology poses some difficult problems, but you cannot help but wonder how efficient a steam car might be with the benefit of modern materials and computers. Under the current pressure to improve automotive performance and reduce emissions, it is not unthinkable that the steam car may rise again.</p></div></div>
+    </div>
+
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ---------- HEADINGS (i-viii) ----------
+    const headingFullTexts = [
+        { numeral: "i", text: "i A period in cold conditions before the technology is assessed" },
+        { numeral: "ii", text: "ii Marketing issues lead to failure" },
+        { numeral: "iii", text: "iii Good and bad aspects of steam technology are passed on" },
+        { numeral: "iv", text: "iv A possible solution to the issues of today" },
+        { numeral: "v", text: "v Further improvements lead to commercial orders" },
+        { numeral: "vi", text: "vi Positive publicity at last for this quiet, clean, fast vehicle" },
+        { numeral: "vii", text: "vii A disappointing outcome for customers" },
+        { numeral: "viii", text: "viii A better option than the steam car arises" }
+    ];
+    const correctHeadingMap = { A: "iii", B: "viii", C: "vi", D: "v", E: "vii", F: "i", G: "iv" };
+    
+    // MCQ 21-23 correct answers (letter based on standard key)
+    const mcqCorrect = { q21: "A", q22: "C", q23: "B" };
+    // Summary 24-26
+    const summaryCorrect = { q24: "speed", q25: "fifty", q26: "strict" };
+    function isSummaryAnswerCorrect(qid, userVal) {
+        const val = userVal.trim().toLowerCase();
+        if(qid === "q24") return val === "speed" || val === "maximum speed";
+        if(qid === "q25") return val === "fifty" || val === "50";
+        if(qid === "q26") return val === "strict";
+        return false;
+    }
+    
+    let user = { A:"", B:"", C:"", D:"", E:"", F:"", G:"", q21:"", q22:"", q23:"", q24:"", q25:"", q26:"" };
+    let submitted = false;
+    let dragHeadingNumeral = null;
+
+    // Explanation helpers
+    function getHeadingExplanation(para, userNumeral) {
+        const correct = correctHeadingMap[para];
+        let reason = "";
+        switch(para) {
+            case 'A': reason = "Paragraph A describes early steam cars inheriting both strengths and weaknesses ('inherited steam's weaknesses along with its strengths') → heading iii 'Good and bad aspects of steam technology are passed on'."; break;
+            case 'B': reason = "Paragraph B explains the rise of internal combustion engine and electric starter, leading to steam being phased out → heading viii 'A better option than the steam car arises'."; break;
+            case 'C': reason = "Model B positive attention from magazines, quiet, fast acceleration, described as 'remarkable acceleration' → heading vi 'Positive publicity at last for this quiet, clean, fast vehicle'."; break;
+            case 'D': reason = "Doble brothers added key ignition, received 5,390 deposits → heading v 'Further improvements lead to commercial orders'."; break;
+            case 'E': reason = "Customers complained cars were sluggish, erratic, serious glitches → heading vii 'A disappointing outcome for customers'."; break;
+            case 'F': reason = "Model E tested after sitting overnight in freezing temperatures, then assessed for performance → heading i 'A period in cold conditions before the technology is assessed'."; break;
+            case 'G': reason = "Final part suggests steam car may rise again under modern pressure to reduce emissions → heading iv 'A possible solution to the issues of today'."; break;
+            default: reason = "Refer to paragraph content.";
+        }
+        return `<strong>${userNumeral === correct ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your heading: ${userNumeral || '(none)'}<br>Correct heading: ${correct} (${headingFullTexts.find(h => h.numeral === correct)?.text})<br><br>📖 Explanation: ${reason}`;
+    }
+
+    function getMcqExplanation(qNum, selected) {
+        const correct = mcqCorrect[`q${qNum}`];
+        let statement = "", detail = "";
+        if (qNum === 21) { statement = "What point does the writer make about the steam car in Paragraph B?"; detail = "Paragraph B: 'glory days of steam cars were few' and steam power gradually phased out → Success was short-lived. Correct answer A."; }
+        else if (qNum === 22) { statement = "When building their first steam car, the Doble brothers"; detail = "They built first car, it didn't run well, then built second and third prototypes → needed several attempts to achieve a competitive model. Correct answer C."; }
+        else if (qNum === 23) { statement = "In order to produce the Model C, the Doble brothers"; detail = "Abner Doble sought investment, opened General Engineering Company → raised financial capital. Correct answer B."; }
+        const letterMap = {A:"A", B:"B", C:"C", D:"D"};
+        return `<strong>${selected === correct ? '✅ Correct' : '❌ Incorrect'}</strong><br>Question ${qNum}: ${statement}<br>Your choice: ${selected || 'none'}<br>Correct: ${correct}<br><br>📖 ${detail}`;
+    }
+    
+    function getSummaryExplanation(qNum, answer) {
+        let detail = "";
+        if (qNum === 24) detail = "Paragraph F: 'its maximum speed was pushed to over a hundred miles per hour' → answer 'speed' (or 'maximum speed').";
+        else if (qNum === 25) detail = "Paragraph G: 'fewer than fifty of the amazing Model E steam cars had been produced' → answer 'fifty' (or '50').";
+        else if (qNum === 26) detail = "Paragraph G: 'pass the emissions laws in California today, and they are pretty strict' → California's 'strict' emissions laws.";
+        const isCorrect = isSummaryAnswerCorrect(`q${qNum}`, answer);
+        return `<strong>${isCorrect ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your answer: "${answer || 'blank'}"<br>Correct: ${summaryCorrect[`q${qNum}`]} (or alternative accepted)<br><br>📖 ${detail}`;
+    }
+
+    // Drag & drop logic (unchanged)
+    function onDragStart(e) {
+        const card = e.target.closest('.heading-drag');
+        if (card) {
+            dragHeadingNumeral = card.getAttribute('data-heading-num');
+            e.dataTransfer.setData("text/plain", dragHeadingNumeral);
+            card.classList.add('dragging');
+            return;
+        }
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if (dropSlot && dropSlot.classList.contains('filled')) {
+            const paraId = dropSlot.getAttribute('data-para');
+            const headingNum = user[paraId];
+            if (headingNum) {
+                dragHeadingNumeral = headingNum;
+                e.dataTransfer.setData("text/plain", headingNum);
+                e.target.classList.add('dragging');
+            }
+        }
+    }
+    function onDragEnd(e) {
+        const card = e.target.closest('.heading-drag');
+        if (card) card.classList.remove('dragging');
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if (dropSlot) dropSlot.classList.remove('dragging');
+        dragHeadingNumeral = null;
+    }
+    function onDragOver(e) { e.preventDefault(); const slot = e.target.closest('.drop-slot-passage'); if(slot) slot.classList.add('drag-over'); }
+    function onDragLeave(e) { const slot = e.target.closest('.drop-slot-passage'); if(slot) slot.classList.remove('drag-over'); }
+    function onDrop(e) {
+        e.preventDefault();
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if (dropSlot) {
+            dropSlot.classList.remove('drag-over');
+            const newNumeral = dragHeadingNumeral || e.dataTransfer.getData("text/plain");
+            if (!newNumeral) return;
+            const paraId = dropSlot.getAttribute('data-para');
+            const oldNumeral = user[paraId];
+            if (oldNumeral === newNumeral) return;
+            if (oldNumeral && oldNumeral !== "") addHeadingCardToList(oldNumeral);
+            const draggedCard = document.querySelector(`.heading-drag[data-heading-num="${newNumeral}"]`);
+            if (draggedCard && draggedCard.parentNode) draggedCard.remove();
+            user[paraId] = newNumeral;
+            const fullText = headingFullTexts.find(h => h.numeral === newNumeral)?.text || newNumeral;
+            dropSlot.innerHTML = fullText;
+            dropSlot.classList.add('filled');
+            dropSlot.setAttribute('draggable', 'true');
+            return;
+        }
+        const container = e.target.closest('#drag-headings-container');
+        if (container) {
+            const headingNum = dragHeadingNumeral || e.dataTransfer.getData("text/plain");
+            if (!headingNum) return;
+            let paraToClear = null;
+            for (let [para, val] of Object.entries(user)) {
+                if (para.length === 1 && val === headingNum) { paraToClear = para; break; }
+            }
+            if (paraToClear) {
+                user[paraToClear] = "";
+                const slot = document.getElementById(`drop-${paraToClear}`);
+                if (slot) { slot.innerHTML = `<strong>${paraToClear}</strong>`; slot.classList.remove('filled'); slot.setAttribute('draggable', 'false'); }
+                addHeadingCardToList(headingNum);
+            }
+        }
+    }
+    function addHeadingCardToList(numeral) {
+        const container = document.getElementById('drag-headings-container');
+        if (!container) return;
+        if (container.querySelector(`.heading-drag[data-heading-num="${numeral}"]`)) return;
+        const headingData = headingFullTexts.find(h => h.numeral === numeral);
+        if (!headingData) return;
+        const card = document.createElement('div');
+        card.className = 'heading-drag';
+        card.setAttribute('draggable', 'true');
+        card.setAttribute('data-heading-num', numeral);
+        card.textContent = headingData.text;
+        card.addEventListener('dragstart', onDragStart);
+        card.addEventListener('dragend', onDragEnd);
+        container.appendChild(card);
+    }
+    function rebuildHeadingsContainer() {
+        const container = document.getElementById('drag-headings-container');
+        if (!container) return;
+        container.innerHTML = '';
+        const usedNumerals = [];
+        for (let para of ['A','B','C','D','E','F','G']) if (user[para]) usedNumerals.push(user[para]);
+        headingFullTexts.forEach(h => {
+            if (!usedNumerals.includes(h.numeral)) {
+                const card = document.createElement('div');
+                card.className = 'heading-drag';
+                card.setAttribute('draggable', 'true');
+                card.setAttribute('data-heading-num', h.numeral);
+                card.textContent = h.text;
+                card.addEventListener('dragstart', onDragStart);
+                card.addEventListener('dragend', onDragEnd);
+                container.appendChild(card);
+            }
+        });
+    }
+
+    function getRadioValue(name) {
+        const radio = document.querySelector(`input[name="${name}"]:checked`);
+        return radio ? radio.value : "";
+    }
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+        let headingsHtml = `<div class="quiz-card"><div class="section-title">📌 Questions 14–20 (Matching Headings)</div><div style="margin-bottom:8px; font-size:0.7rem;"><i class="fas fa-hand-pointer"></i> Drag headings onto paragraphs. Drag from a paragraph back to the list to remove.</div><div class="headings-container" id="drag-headings-container"></div></div>`;
+        
+        // MCQs 21-23 with radio buttons (style like reference)
+        let mcqHtml = `<div class="quiz-card"><div class="section-title">❓ Questions 21–23 (Multiple Choice)</div>
+        <div class="instruction-text">Choose the correct letter, <strong>A, B, C or D</strong>.<br>Write the correct letter in boxes <strong>21–23</strong> on your answer sheet.</div>`;
+        const mcqData = [
+            { num:21, text:"21. What point does the writer make about the steam car in Paragraph B?",
+              options:["A. Its success was short-lived.","B. Not enough cars were made.","C. Car companies found them hard to sell.","D. People found them hard to drive."] },
+            { num:22, text:"22. When building their first steam car, the Doble brothers",
+              options:["A. constructed all the parts themselves.","B. made written notes at each stage of the construction.","C. needed several attempts to achieve a competitive model.","D. sought the advice of experienced people in the car industry."] },
+            { num:23, text:"23. In order to produce the Model C, the Doble brothers",
+              options:["A. moved production to a different city.","B. raised financial capital.","C. employed an additional worker.","D. abandoned their earlier designs."] }
+        ];
+        for (let i=0; i<mcqData.length; i++) {
+            const q = mcqData[i];
+            const qNum = q.num;
+            const selectedVal = user[`q${qNum}`] || "";
+            mcqHtml += `<div class="question-block" id="q${qNum}-block">
+                <div class="question-text"><strong>${q.text}</strong></div>
+                <div class="mc-option">`;
+            for (let opt of q.options) {
+                const letter = opt.charAt(0);
+                const checkedAttr = (selectedVal === letter) ? 'checked' : '';
+                mcqHtml += `<label><input type="radio" name="q${qNum}" value="${letter}" ${submitted ? 'disabled' : ''} ${checkedAttr}> ${opt}</label>`;
+            }
+            mcqHtml += `</div><div id="exp-mcq-${qNum}" class="explanation-box"></div></div>`;
+        }
+        mcqHtml += `</div>`;
+        
+        // Summary 24-26
+        let summaryHtml = `<div class="quiz-card"><div class="section-title">📝 Questions 24–26 (Summary Completion)</div>
+        <div class="instruction-text">
+            Complete the summary below. Choose <strong>ONE WORD AND/OR A NUMBER</strong> from the passage for each answer.<br>
+            Write your answers in boxes <strong>24–26</strong> on your answer sheet.
+        </div>
+        <div style="font-size:0.73rem; line-height:1.55;">
+            <strong>The Model E</strong><br><br>
+            The Model E was road-tested in 1924 by the Automobile Club of America. They found it easy to drive, despite its weight, and it impressed the spectators. A later version of the Model E raised its 
+            <span class="summary-input"><input type="text" id="inp-24" placeholder="24" ${submitted ? 'disabled' : ''} value="${user.q24}"></span> 
+            while keeping its emissions extremely low.<br><br>
+            The steam car was too expensive for many people and its design was constantly being altered. Under 
+            <span class="summary-input"><input type="text" id="inp-25" placeholder="25" ${submitted ? 'disabled' : ''} value="${user.q25}"></span> 
+            cars were produced before the company went out of business. However, even today, there are Model Es on the road in the US. They are straightforward to maintain, and they satisfy California's 
+            <span class="summary-input"><input type="text" id="inp-26" placeholder="26" ${submitted ? 'disabled' : ''} value="${user.q26}"></span> 
+            emissions laws. Perhaps today's technology and materials would help us revive the steam car.
+        </div>
+        <div id="exp-summary" class="explanation-box"></div></div>`;
+        
+        container.innerHTML = headingsHtml + mcqHtml + summaryHtml + `<button id="submitBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+        rebuildHeadingsContainer();
+        for (let para of ['A','B','C','D','E','F','G']) {
+            const slot = document.getElementById(`drop-${para}`);
+            if (slot) {
+                if (user[para]) {
+                    const fullText = headingFullTexts.find(h => h.numeral === user[para])?.text || user[para];
+                    slot.innerHTML = fullText;
+                    slot.classList.add('filled');
+                    slot.setAttribute('draggable', 'true');
+                } else {
+                    slot.innerHTML = `<strong>${para}</strong>`;
+                    slot.classList.remove('filled');
+                    slot.setAttribute('draggable', 'false');
+                }
+            }
+        }
+        document.querySelectorAll('.drop-slot-passage').forEach(slot => {
+            slot.removeEventListener('dragover', onDragOver);
+            slot.removeEventListener('dragleave', onDragLeave);
+            slot.removeEventListener('drop', onDrop);
+            slot.removeEventListener('dragstart', onDragStart);
+            slot.removeEventListener('dragend', onDragEnd);
+            slot.addEventListener('dragover', onDragOver);
+            slot.addEventListener('dragleave', onDragLeave);
+            slot.addEventListener('drop', onDrop);
+            slot.addEventListener('dragstart', onDragStart);
+            slot.addEventListener('dragend', onDragEnd);
+        });
+        const headingsContainer = document.getElementById('drag-headings-container');
+        if (headingsContainer) {
+            headingsContainer.addEventListener('dragover', (e) => e.preventDefault());
+            headingsContainer.addEventListener('drop', onDrop);
+        }
+        if (!submitted) {
+            for (let i = 21; i <= 23; i++) {
+                const radios = document.querySelectorAll(`input[name="q${i}"]`);
+                radios.forEach(radio => {
+                    radio.addEventListener('change', (e) => { user[`q${i}`] = e.target.value; });
+                });
+            }
+            for (let i = 24; i <= 26; i++) {
+                const inp = document.getElementById(`inp-${i}`);
+                if (inp) inp.addEventListener('input', (e) => { user[`q${i}`] = e.target.value.trim(); });
+            }
+            document.getElementById('submitBtn')?.addEventListener('click', evaluateQuiz);
+        } else {
+            evaluateQuiz();
+        }
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        submitted = true;
+        let totalScore = 0;
+        // headings
+        for (let para of ['A','B','C','D','E','F','G']) {
+            const correct = correctHeadingMap[para];
+            const isOk = (user[para] === correct);
+            if (isOk) totalScore++;
+            let expDiv = document.getElementById(`exp-${para}`);
+            if (!expDiv) {
+                expDiv = document.createElement('div');
+                expDiv.id = `exp-${para}`;
+                expDiv.className = 'explanation-box';
+                const parent = document.getElementById(`drop-${para}`)?.parentElement?.parentElement;
+                if (parent) parent.appendChild(expDiv);
+            }
+            if (expDiv) {
+                expDiv.innerHTML = getHeadingExplanation(para, user[para]);
+                expDiv.classList.add('show');
+            }
+        }
+        // mcq 21-23
+        for (let i = 21; i <= 23; i++) {
+            const userAns = getRadioValue(`q${i}`);
+            user[`q${i}`] = userAns;
+            const correct = mcqCorrect[`q${i}`];
+            if (userAns === correct) totalScore++;
+            const expDiv = document.getElementById(`exp-mcq-${i}`);
+            if (expDiv) {
+                expDiv.innerHTML = getMcqExplanation(i, userAns);
+                expDiv.classList.add('show');
+            }
+        }
+        // summary 24-26
+        let sumHtml = "";
+        for (let i = 24; i <= 26; i++) {
+            const ans = user[`q${i}`];
+            const isOk = isSummaryAnswerCorrect(`q${i}`, ans);
+            if (isOk) totalScore++;
+            sumHtml += `<p>${getSummaryExplanation(i, ans)}</p>`;
+        }
+        const sumExp = document.getElementById('exp-summary');
+        if (sumExp) {
+            sumExp.innerHTML = `<strong>📋 Summary results (24–26)</strong>${sumHtml}`;
+            sumExp.classList.add('show');
+        }
+        document.getElementById('scoreDisplay').innerText = `${totalScore} / 13`;
+        document.querySelectorAll('input, .heading-drag, .drop-slot-passage').forEach(el => { if (el.id !== 'resetQuizBtn') el.disabled = true; });
+        document.querySelectorAll('.heading-drag').forEach(el => el.setAttribute('draggable', 'false'));
+        const sb = document.getElementById('submitBtn');
+        if (sb) sb.disabled = true;
+    }
+
+    function resetAll() {
+        submitted = false;
+        user = { A:"", B:"", C:"", D:"", E:"", F:"", G:"", q21:"", q22:"", q23:"", q24:"", q25:"", q26:"" };
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+    }
+
+    document.getElementById('resetQuizBtn')?.addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
